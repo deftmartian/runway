@@ -25,6 +25,11 @@
       "allowedVersions": "<1.24.0"
     },
     {
+      "description": "Compose BOM 2026.11+ brings Compose 1.13, which needs compileSdk 37.1+; stay on 1.12.x BOMs until the compileSdk 37.1/37.2 bump",
+      "matchPackageNames": ["androidx.compose:compose-bom"],
+      "allowedVersions": "<2026.11.00"
+    },
+    {
       "description": "Guava publishes -android and -jre flavours; this is an Android app, so stay on -android",
       "matchPackageNames": ["com.google.guava:guava"],
       "allowedVersions": "/-android$/"
