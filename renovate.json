@@ -3,16 +3,10 @@
   "extends": ["local>deftmartian/renovate"],
   "packageRules": [
     {
-      "description": "Workflow actions: no major updates by bot (as with Dependabot)",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["major"],
-      "enabled": false
-    },
-    {
-      "description": "Application and library modules must move AGP major versions together: do it by hand. Gradle plugins carry the marker artifact as packageName, so match the plugin id by depName",
+      "description": "Application and library modules must move AGP major versions together: one PR for both. Gradle plugins carry the marker artifact as packageName, so match the plugin id by depName",
       "matchDepNames": ["com.android.application", "com.android.library"],
       "matchUpdateTypes": ["major"],
-      "enabled": false
+      "groupName": "android-gradle-plugin major"
     },
     {
       "description": "Wrapper updates rewrite launchers and a binary JAR: run the wrapper task deliberately instead",
@@ -25,9 +19,9 @@
       "allowedVersions": "<1.24.0"
     },
     {
-      "description": "Compose BOM 2026.11+ brings Compose 1.13, which needs compileSdk 37.1+; stay on 1.12.x BOMs until the compileSdk 37.1/37.2 bump",
+      "description": "Compose BOM 2026.11+ brings Compose 1.13, which needs compileSdk 37.1+; stay on 1.12.x BOMs until the compileSdk 37.1/37.2 bump. A regex, because a range like <2026.11.00 is invalid under Gradle versioning and made Renovate skip this repo (issue #44)",
       "matchPackageNames": ["androidx.compose:compose-bom"],
-      "allowedVersions": "<2026.11.00"
+      "allowedVersions": "!/^(2026\\.1[12]|202[7-9])\\./"
     },
     {
       "description": "Guava publishes -android and -jre flavours; this is an Android app, so stay on -android",
