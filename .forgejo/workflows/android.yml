@@ -110,14 +110,14 @@ jobs:
           "$RUNNER_TEMP/runway-complexity/bin/pip" install --require-hashes -r android/ci/requirements-complexity.txt
           RUNWAY_COMPLEXITY_PYTHON="$RUNNER_TEMP/runway-complexity/bin/python" \
             bash android/ci/check-complexity.sh
-      - uses: https://github.com/gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: https://github.com/gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.RUN_JOB == '1'
       - uses: https://github.com/actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: env.RUN_JOB == '1'
         with:
           distribution: temurin
           java-version: '17'
-      - uses: https://github.com/gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: https://github.com/gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.RUN_JOB == '1'
         with:
           # Trusted runner: let PR runs populate the Gradle cache (main skips same-tree merges).
@@ -146,14 +146,14 @@ jobs:
         if: env.RUN_JOB == '1'
         with:
           persist-credentials: false
-      - uses: https://github.com/gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: https://github.com/gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.RUN_JOB == '1'
       - uses: https://github.com/actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: env.RUN_JOB == '1'
         with:
           distribution: temurin
           java-version: '17'
-      - uses: https://github.com/gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: https://github.com/gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.RUN_JOB == '1'
         with:
           cache-read-only: false
@@ -310,14 +310,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: https://github.com/gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: https://github.com/gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.RUN_JOB == '1'
       - uses: https://github.com/actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: env.RUN_JOB == '1'
         with:
           distribution: temurin
           java-version: '17'
-      - uses: https://github.com/gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: https://github.com/gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         if: env.RUN_JOB == '1'
         with:
           # Keep release tag builds cache-free.
