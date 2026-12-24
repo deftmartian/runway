@@ -26,8 +26,6 @@ concurrency:
   group: runway-android-${{ github.ref }}
   cancel-in-progress: true
 
-enable-openid-connect: true
-
 env:
   GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
 
@@ -490,6 +488,8 @@ jobs:
   android-release:
     name: protected signing
     needs: [release-build, instrumentation, release-device-smoke]
+    # OIDC only on the jobs that read OpenBao, so the jobs that run Gradle can't request the signing key.
+    enable-openid-connect: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -600,6 +600,8 @@ jobs:
   publish-release:
     name: publish GitHub release
     needs: android-release
+    # OIDC only on the jobs that read OpenBao, so the jobs that run Gradle can't request the signing key.
+    enable-openid-connect: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
