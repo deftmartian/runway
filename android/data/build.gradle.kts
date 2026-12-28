@@ -40,7 +40,7 @@ dependencies {
     val roomVersion = "2.8.5"
 
     api(project(":domain"))
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.health.connect:connect-client:1.1.0")
     implementation("androidx.room:room-ktx:$roomVersion")
     implementation("androidx.room:room-runtime:$roomVersion")
